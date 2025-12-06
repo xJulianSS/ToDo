@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="todoapp.todo.controllers.FormularioTareaController"
+      spacing="15"
+      prefWidth="500"
+      prefHeight="450"
+      styleClass="form-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Información de la Tarea" styleClass="form-title"/>
+
+    <GridPane hgap="10" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100" prefWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="*Título:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+        <TextField fx:id="txtTitulo" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                   promptText="Ingrese el título de la tarea"/>
+
+        <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+        <TextArea fx:id="txtDescripcion" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                  promptText="Descripción opcional de la tarea" prefRowCount="4"/>
+
+        <Label text="*Prioridad:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="form-label"/>
+        <ComboBox fx:id="cbPrioridad" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity"/>
+
+        <Label text="Fecha Límite:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="form-label"/>
+        <DatePicker fx:id="dpFechaLimite" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                    maxWidth="Infinity" promptText="Seleccione una fecha"/>
+
+        <Label text="Completada:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="form-label"/>
+        <CheckBox fx:id="chkCompletada" GridPane.columnIndex="1" GridPane.rowIndex="4"
+                  text="Marcar como completada"/>
+    </GridPane>
+
+    <Label text="* Campos obligatorios" styleClass="form-note"/>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="💾 Guardar" onAction="#handleGuardar" styleClass="btn-primary" prefWidth="120"/>
+        <Button text="❌ Cancelar" onAction="#handleCancelar" styleClass="btn-secondary" prefWidth="120"/>
+    </HBox>
+
+</VBox>
